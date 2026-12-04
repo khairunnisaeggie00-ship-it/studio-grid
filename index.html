@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STUDIO GRID® — Creative Studio Booking Platform</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-main: #F1EFEA;
+            --bg-card: #FFFFFF;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --accent-volt: #CCFF00;
+            --border-color: #111111;
+            --font-head: 'Syne', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-mono);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Announcement Bar */
+        .top-bar {
+            background-color: var(--text-main);
+            color: var(--bg-main);
+            text-align: center;
+            padding: 6px 15px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Header / Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            border-bottom: 2px solid var(--border-color);
+            background-color: var(--bg-main);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-logo {
+            font-family: var(--font-head);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-decoration: none;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .brand-logo span {
+            background-color: var(--accent-volt);
+            padding: 2px 8px;
+            border: 1.5px solid var(--border-color);
+            margin-left: 5px;
+            font-size: 16px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--text-muted);
+            text-decoration: underline;
+        }
+
+        .btn-cart-trigger {
+            background-color: var(--accent-volt);
+            border: 2px solid var(--border-color);
+            padding: 8px 16px;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--border-color);
+            transition: transform 0.1s;
+        }
+
+        .btn-cart-trigger:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        /* Hero Banner */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            border-bottom: 2px solid var(--border-color);
+            background: #E8E5DF;
+        }
+
+        .hero-left {
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 2px solid var(--border-color);
+        }
+
+        .hero-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .hero-title {
+            font-family: var(--font-head);
+            font-size: 48px;
+            line-height: 1.05;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+
+        .hero-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 25px;
+        }
+
+        .hero-right {
+            background-image: url(studio-holder.jpeg);
+            background-size: cover;
+            background-position: center;
+            min-height: 320px;
+            filter: grayscale(25%);
+            position: relative;
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 3px 3px 0px var(--border-color);
+        }
+
+        /* Main Container Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 80vh;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            padding: 30px 20px;
+            border-right: 2px solid var(--border-color);
+            background-color: var(--bg-main);
+        }
+
+        .filter-section {
+            margin-bottom: 30px;
+        }
+
+        .filter-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1.5px solid #CCC;
+            padding-bottom: 6px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            outline: none;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-btn {
+            width: 100%;
+            text-align: left;
+            padding: 8px 12px;
+            background: none;
+            border: 1px solid transparent;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            cursor: pointer;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--accent-volt);
+            border: 1.5px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        .badge-count {
+            font-size: 10px;
+            background: rgba(0,0,0,0.1);
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 30px 35px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .content-title {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Studio Grid */
+        .venue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .venue-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            box-shadow: 4px 4px 0px var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .venue-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px var(--border-color);
+        }
+
+        .venue-img-wrapper {
+            position: relative;
+            height: 175px;
+            border-bottom: 2px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .venue-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(15%);
+        }
+
+        .venue-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--text-main);
+            color: var(--bg-main);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 7px;
+            text-transform: uppercase;
+        }
+
+        .venue-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .venue-name {
+            font-family: var(--font-head);
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .venue-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .venue-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10px;
+            margin-bottom: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #DDD;
+            color: #444;
+        }
+
+        .venue-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .venue-price {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .venue-price span {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .btn-book {
+            background-color: var(--text-main);
+            color: var(--bg-main);
+            border: 2px solid var(--border-color);
+            padding: 7px 12px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .btn-book:hover {
+            background-color: var(--accent-volt);
+            color: var(--text-main);
+        }
+
+        /* SECTION STYLING (LOCATION, FAQ, CP) */
+        .section-block {
+            border-top: 2px solid var(--border-color);
+            padding: 45px 40px;
+            background: var(--bg-main);
+        }
+
+        .section-heading {
+            font-family: var(--font-head);
+            font-size: 26px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* FAQ Accordion */
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 900px;
+        }
+
+        .faq-item {
+            background: #FFF;
+            border: 2px solid var(--border-color);
+            box-shadow: 3px 3px 0px var(--border-color);
+        }
+
+        .faq-question {
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: #F8F8F8;
+        }
+
+        .faq-answer {
+            padding: 0 20px 15px 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: none;
+            line-height: 1.6;
+            border-top: 1px dashed #DDD;
+            padding-top: 12px;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Location & Contact Section Layout */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .info-card {
+            background: #FFF;
+            border: 2px solid var(--border-color);
+            padding: 25px;
+            box-shadow: 4px 4px 0px var(--border-color);
+        }
+
+        .info-card-title {
+            font-family: var(--font-head);
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .cp-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: var(--bg-main);
+            border: 1.5px solid var(--border-color);
+            font-size: 11px;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: #FFF;
+            border: 1.5px solid var(--border-color);
+            padding: 6px 12px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+
+        .btn-wa:hover {
+            background: #1EBE57;
+        }
+
+        /* Modal Overlay & Drawer */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(3px);
+            z-index: 200;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-main);
+            border: 3px solid var(--border-color);
+            box-shadow: 8px 8px 0px var(--border-color);
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--text-main);
+            color: var(--bg-main);
+            border: none;
+            width: 30px;
+            height: 30px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-family: var(--font-head);
+            font-size: 20px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Time Slot Grid Styling */
+        .date-picker-group {
+            margin: 18px 0;
+        }
+
+        .date-picker-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .date-input {
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            width: 100%;
+            background: #FFF;
+        }
+
+        .time-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .slot-btn {
+            background: #FFF;
+            border: 2px solid var(--border-color);
+            padding: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+        }
+
+        .slot-btn:hover:not(.booked) {
+            background: #EAEAEA;
+        }
+
+        .slot-btn.selected {
+            background: var(--accent-volt);
+            border-color: var(--border-color);
+            box-shadow: 2px 2px 0px var(--border-color);
+        }
+
+        .slot-btn.booked {
+            background: #DDD;
+            color: #888;
+            border-color: #AAA;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Add-ons List */
+        .addons-list {
+            margin: 15px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .addon-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #FFF;
+            border: 1.5px solid var(--border-color);
+        }
+
+        /* Cart Drawer (Right Side) */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 390px;
+            height: 100%;
+            background: var(--bg-main);
+            border-left: 3px solid var(--border-color);
+            box-shadow: -5px 0px 15px rgba(0,0,0,0.1);
+            z-index: 300;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-item {
+            background: #FFF;
+            border: 2px solid var(--border-color);
+            padding: 10px;
+            position: relative;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .cart-item-detail {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin: 3px 0;
+        }
+
+        .cart-item-price {
+            font-weight: 800;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .cart-item-remove {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: none;
+            border: none;
+            color: red;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            border-top: 2px solid var(--border-color);
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .summary-row.total {
+            font-weight: 800;
+            font-size: 14px;
+            border-top: 1px dashed #000;
+            padding-top: 6px;
+        }
+
+        .promo-input-group {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .btn-action {
+            width: 100%;
+            background: var(--accent-volt);
+            border: 2px solid var(--border-color);
+            padding: 10px;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 11px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 3px 3px 0px var(--border-color);
+        }
+
+        .btn-action:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--border-color);
+        }
+
+        /* E-Ticket Invoice Modal (Printable) */
+        .ticket-card {
+            background: #FFF;
+            border: 2px solid var(--border-color);
+            padding: 20px;
+            margin-top: 12px;
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px dashed var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+
+        .qr-placeholder {
+            width: 75px;
+            height: 75px;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFF;
+            font-size: 9px;
+            text-align: center;
+            padding: 4px;
+        }
+
+        /* Computer Science Data Lab Visualizer (Prodistik Feature) */
+        .lab-box {
+            background: #1E1E1E;
+            color: #00FF66;
+            padding: 18px;
+            border: 2px solid var(--border-color);
+            margin-top: 25px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 10px;
+        }
+
+        .lab-title {
+            color: #FFF;
+            font-weight: 700;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 4px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 2px solid var(--border-color);
+            padding: 35px 40px;
+            background: var(--text-main);
+            color: var(--bg-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            color: var(--bg-main);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .social-btn:hover {
+            color: var(--accent-volt);
+        }
+
+
+        /* Info Pembayaran (QRIS / Rekening) */
+        .payment-info {
+            background: #FFF;
+            border: 2px solid var(--border-color);
+            box-shadow: 3px 3px 0px var(--border-color);
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 11px;
+        }
+        .payment-info-title {
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            border-bottom: 1.5px dashed #CCC;
+            padding-bottom: 6px;
+        }
+        .payment-info img {
+            display: block;
+            width: 100%;
+            max-width: 260px;
+            margin: 0 auto;
+            border: 1.5px solid var(--border-color);
+        }
+        .rek-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 0;
+        }
+        .rek-row b { text-align: right; }
+        .btn-copy {
+            background: var(--accent-volt);
+            border: 1.5px solid var(--border-color);
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            margin-left: 6px;
+            cursor: pointer;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 15mm;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Sembunyikan seluruh elemen halaman selain modal checkout */
+            body > *:not(#checkout-modal) {
+                display: none !important;
+            }
+
+            /* Ubah modal menjadi dokumen biasa agar pas 1 halaman */
+            #checkout-modal {
+                position: static !important;
+                display: block !important;
+                background: none !important;
+                padding: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            #checkout-modal .modal-box {
+                position: static !important;
+                box-shadow: none !important;
+                border: none !important;
+                background: #FFFFFF !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            /* Sembunyikan tombol close, judul modal, dan tombol cetak/reset */
+            #checkout-modal .modal-close,
+            #checkout-form-step,
+            #receipt-step > div:first-child,
+            #receipt-step > div:last-child {
+                display: none !important;
+            }
+
+            /* Tampilkan kartu E-Ticket secara utuh dan tajam di halaman 1 */
+            #printable-ticket {
+                display: block !important;
+                width: 100% !important;
+                margin: 0 auto !important;
+                padding: 20px !important;
+                border: 2px solid #000 !important;
+                background: #FFFFFF !important;
+                color: #000000 !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .qr-placeholder {
+                background: #111111 !important;
+                color: #FFFFFF !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        } 
+
+        /* Responsive Breakpoints */
+        @media (max-width: 850px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-right { display: none; }
+            .main-layout { grid-template-columns: 1fr; }
+            .sidebar { border-right: none; border-bottom: 2px solid var(--border-color); }
+            .info-grid { grid-template-columns: 1fr; }
+            .cart-drawer { width: 100%; right: -100%; }
+        }
+    </style>
+	<!-- ... baris <title>, <link>, atau </style> milikmu di atas ... -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="top-bar">
+        ⚡ CREATIVE STUDIO RESERVATION SYSTEM ⚡
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <a href="#" class="brand-logo">STUDIO<span>GRID®</span></a>
+        <nav>
+            <a href="#catalog">Katalog Studio</a>
+            <a href="#faq">FAQ</a>
+            <a href="#location">Lokasi & Kontak</a>
+            <a href="#" onclick="openTrackerModal(); return false;">Lacak Booking</a>
+            <button class="btn-cart-trigger" onclick="toggleCartDrawer()">
+                <i class="fa-solid fa-ticket"></i> DRAFT (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+        <div class="hero-left">
+            <div class="hero-tag">01 / RESERVASI STUDIO KREATIF</div>
+            <h1 class="hero-title">BOOK YOUR CREATIVE STUDIO.</h1>
+            <p class="hero-desc">
+                Sistem pemesanan ruang rekaman musik, studio foto editorial, podcast suite, dan area latihan tari secara real-time. Slot waktu presisi & anti-bentrok.
+            </p>
+            <div>
+                <a href="#catalog" class="btn-book" style="display:inline-block; text-decoration:none; padding:10px 20px; font-size:11px;">Pilih Studio &rarr;</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-badge">
+                <i class="fa-solid fa-circle-check" style="color:#00FF66;"></i> Live Slot Sync Active
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT LAYOUT -->
+    <div class="main-layout" id="catalog">
+        
+        <!-- SIDEBAR FILTERS -->
+        <aside class="sidebar">
+            <div class="filter-section">
+                <div class="filter-title"><i class="fa-solid fa-magnifying-glass"></i> Cari Studio</div>
+                <input type="text" id="search-input" class="search-input" placeholder="Cari studio / alat..." oninput="filterVenues()">
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title"><i class="fa-solid fa-filter"></i> Kategori Studio</div>
+                <ul class="category-list">
+                    <li><button class="category-btn active" onclick="setCategory('ALL', this)">Semua Studio <span class="badge-count">6</span></button></li>
+                    <li><button class="category-btn" onclick="setCategory('MUSIC', this)">Musik & Band <span class="badge-count">2</span></button></li>
+                    <li><button class="category-btn" onclick="setCategory('PHOTO', this)">Foto & Video <span class="badge-count">2</span></button></li>
+                    <li><button class="category-btn" onclick="setCategory('PODCAST', this)">Podcast & Vocal <span class="badge-count">1</span></button></li>
+                    <li><button class="category-btn" onclick="setCategory('DANCE', this)">Tari & Peran <span class="badge-count">1</span></button></li>
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title"><i class="fa-solid fa-tag"></i> Promo Mingguan</div>
+                <div id="promo-banner-box" style="font-size:10px; background:#FFF; padding:10px; border:1px solid var(--border-color);">
+                    Memeriksa jadwal promo hari ini...
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <main class="content-area">
+            <div class="content-header">
+                <div class="content-title">Ruang Studio Tersedia (<span id="showing-count">6</span>)</div>
+            </div>
+
+            <!-- VENUE CARDS GRID -->
+            <div class="venue-grid" id="venue-grid-container">
+                <!-- Dynamically Populated by JS -->
+            </div>
+
+            <!-- DATA STRUCTURE LAB SECTION FOR EXAMINATION -->
+            <div class="lab-box" id="datalab" style="display:none;">
+                <div class="lab-title">[LABORATORIUM DATA LOGIKA SHIFT - PRODISTIK SMA]</div>
+                <p style="margin-bottom:6px;">Visualisasi Array Traversal & Real-time Slot Availability Check:</p>
+                <div id="debug-log">> System initialized. Studio multi-dimension array active.</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- SECTION: FREQUENTLY ASKED QUESTIONS (FAQ) -->
+    <section class="section-block" id="faq">
+        <h2 class="section-heading"><i class="fa-solid fa-circle-question"></i> FREQUENTLY ASKED QUESTIONS</h2>
+        <div class="section-sub">02 / Pertanyaan Umum Seputar Reservasi Studio</div>
+
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    1. Berapa minimal durasi penyewaan studio di Studio Grid?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Minimal durasi sewa adalah 1 jam untuk seluruh jenis studio. Anda dapat memilih beberapa slot jam sekaligus dalam satu transaksi pemesanan.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    2. Apakah saya boleh membawa kamera atau alat musik sendiri?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Boleh! Seluruh fasilitas utama studio (lighting/amp/mic) sudah disediakan, namun pengguna diperbolehkan membawa perlengkapan pribadi tambahan tanpa biaya ekstra.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    3. Bagaimana prosedur reschedule jadwal jika terjadi kendala?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Reschedule jadwal dapat dilakukan maksimal H-1 sebelum waktu reservasi dengan menghubungi Contact Person (CP) Admin WhatsApp resmi kami beserta menyertakan ID Booking.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    4. Apakah disediakan operator teknis di lokasi?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Tim kru teknis kami selalu siap membantu set-up awal peralatan. Untuk kebutuhan operator full-session (seperti mixing engineer/cameraman), Anda dapat memilih opsional add-on saat melakukan booking.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: LOCATION & CONTACT PERSON -->
+    <section class="section-block" id="location" style="border-top:2px solid var(--border-color); background:#EAE7E1;">
+        <h2 class="section-heading"><i class="fa-solid fa-location-dot"></i> LOKASI & CONTACT PERSON</h2>
+        <div class="section-sub">03 / Informasi Kontak Admin & Alamat Fisik Venue</div>
+
+        <div class="info-grid">
+            <!-- LOCATION INFO -->
+            <div class="info-card">
+                <div class="info-card-title"><i class="fa-solid fa-building"></i> Alamat Studio</div>
+                <p style="font-size:12px; margin-bottom:10px;"><b>STUDIO GRID CREATIVE HUB</b></p>
+                <p style="font-size:11px; color:var(--text-muted); line-height:1.6; margin-bottom:15px;">
+                    Jl. Pemuda No. 88, Gedung Creative Center Lt. 2,<br>
+                    Kec. Gresik, Kota Gresik, Jawa Timur 60271
+                </p>
+                <p style="font-size:11px; margin-bottom:15px;">
+                    <i class="fa-regular fa-clock"></i> <b>Jam Operasional:</b><br>
+                    Senin - Minggu: 08:00 - 22:00 WIB
+                </p>
+                <a href="https://maps.google.com" target="_blank" class="btn-book" style="display:inline-block; text-decoration:none; font-size:10px;">
+                    <i class="fa-solid fa-map"></i> Buka Google Maps &rarr;
+                </a>
+            </div>
+
+            <!-- CONTACT PERSON INFO -->
+            <div class="info-card">
+                <div class="info-card-title"><i class="fa-solid fa-headset"></i> Contact Person Admin</div>
+                <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">
+                    Hubungi tim kami untuk pertanyaan seputar teknis studio, konfirmasi kendala, atau penawaran khusus event:
+                </p>
+
+                <div class="cp-list">
+                    <div class="cp-item">
+                        <div>
+                            <b>Admin 1 (Studio Manager)</b><br>
+                            <span style="color:#666;">Iqbal Ramadhan</span>
+                        </div>
+                        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Studio%20Grid,%20saya%20mau%20tanya%20seputar%20booking" target="_blank" class="btn-wa">
+                            <i class="fa-brands fa-whatsapp"></i> Chat WA
+                        </a>
+                    </div>
+
+                    <div class="cp-item">
+                        <div>
+                            <b>Admin 2 (Technical Support)</b><br>
+                            <span style="color:#666;">Siti Rahmawati</span>
+                        </div>
+                        <a href="https://wa.me/6285799887766?text=Halo%20Support%20Studio%20Grid,%20saya%20ada%20pertanyaan" target="_blank" class="btn-wa">
+                            <i class="fa-brands fa-whatsapp"></i> Chat WA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL: BOOKING SLOT SELECTION -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+            <div class="modal-title" id="modal-venue-title">NAMA STUDIO</div>
+            <p style="font-size:11px; color:var(--text-muted);" id="modal-venue-sub">Atur tanggal dan jam reservasi Anda.</p>
+
+            <div class="date-picker-group">
+                <label><i class="fa-regular fa-calendar"></i> Pilih Tanggal Reservasi:</label>
+                <input type="date" id="booking-date" class="date-input" onchange="gantiTanggalBooking()">
+            </div>
+
+            <label style="font-size: 11px; font-weight: 700; text-transform: uppercase;"><i class="fa-regular fa-clock"></i> Pilih Slot Jam (1 Slot = 1 Jam):</label>
+            <div class="time-slots-grid" id="time-slots-container">
+                <!-- Slot Buttons Rendered Here -->
+            </div>
+
+            <div style="margin-top:18px;">
+                <label style="font-size: 11px; font-weight: 700; text-transform: uppercase;"><i class="fa-solid fa-plus"></i> Opsional Peralatan & Add-ons:</label>
+                <div class="addons-list" id="addons-container">
+                    <!-- Addons items -->
+                </div>
+            </div>
+
+            <div style="margin-top:18px; border-top:2px solid var(--border-color); padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <span style="font-size:10px; color:var(--text-muted);">Estimasi Biaya:</span>
+                    <div style="font-size:16px; font-weight:800;" id="modal-subtotal">Rp 0</div>
+                </div>
+                <button class="btn-action" style="width:auto; padding:10px 18px;" onclick="addCurrentToCart()">+ Masukkan ke Draft</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER (SLIDE-OUT) -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <div style="font-family:var(--font-head); font-weight:800; font-size:15px;">DRAFT RESERVASI</div>
+            <button onclick="toggleCartDrawer()" style="background:none; border:none; font-size:18px; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="cart-items" id="cart-items-container">
+            <!-- Dynamic Cart Items -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="promo-input-group">
+                <input type="text" id="promo-code-input" class="search-input" placeholder="Kode Diskon (e.g. PRODISTIK2026)">
+                <button class="btn-book" onclick="applyDiscount()">Pakai</button>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="summary-subtotal">Rp 0</span>
+            </div>
+            <div class="summary-row" id="discount-row" style="display:none; color:green;">
+                <span>Diskon Promo:</span>
+                <span id="summary-discount">-Rp 0</span>
+            </div>
+            <div class="summary-row total">
+                <span>TOTAL BAYAR:</span>
+                <span id="summary-grandtotal">Rp 0</span>
+            </div>
+
+            <button class="btn-action" style="margin-top:12px;" onclick="openCheckoutModal()">PROSES CHECKOUT &rarr;</button>
+        </div>
+    </div>
+
+    <!-- MODAL: CHECKOUT & E-TICKET RECEIPT -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-box" style="max-width: 520px;">
+            <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+            
+            <div id="checkout-form-step">
+                <div class="modal-title">FORMULIR PEMESAN</div>
+                <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">Lengkapi data diri untuk penerbitan E-Ticket resmi.</p>
+
+                <form onsubmit="processPayment(event)">
+                    <div style="margin-bottom:10px;">
+                        <label style="font-size:10px; font-weight:700;">NAMA LENGKAP Pemesan *</label>
+                        <input type="text" id="cust-name" class="search-input" required placeholder="Contoh: Budi Santoso">
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label style="font-size:10px; font-weight:700;">NO. WHATSAPP / HP *</label>
+                        <input type="tel" id="cust-phone" class="search-input" required placeholder="081234567890">
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label style="font-size:10px; font-weight:700;">METODE PEMBAYARAN</label>
+                        <select id="cust-payment" class="search-input" onchange="tampilkanInfoPembayaran()">
+                            <option value="QRIS / QRIS Instant">QRIS (GoPay, OVO, ShopeePay)</option>
+                            <option value="Virtual Account BCA">Virtual Account BCA</option>
+                            <option value="Transfer Bank Mandiri">Transfer Bank Mandiri</option>
+                        </select>
+                    </div>
+
+                    <!-- INFO PEMBAYARAN: berubah otomatis sesuai metode -->
+                    <div id="payment-info" class="payment-info"></div>
+					<div style="margin-bottom:14px; background:#FFF; border:1.5px solid var(--border-color); padding:10px;">
+                        <label style="display:flex; align-items:flex-start; gap:8px; font-size:11px; line-height:1.45; cursor:pointer;">
+                            <input type="checkbox" id="confirm-payment-check" required style="margin-top:2px; width:15px; height:15px; flex-shrink:0;">
+                            <span>Saya menyatakan telah melakukan transfer / scan QRIS sesuai total tagihan.</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-action">KONFIRMASI & BAYAR SEKARANG</button>
+                </form>
+            </div>
+
+            <!-- RECEIPT STEP (PRINTABLE) -->
+            <div id="receipt-step" style="display:none;">
+                <div style="text-align:center; margin-bottom:12px;">
+                    <i class="fa-solid fa-circle-check" style="font-size:36px; color:#00CC44;"></i>
+                    <h2 style="font-family:var(--font-head); font-size:18px; margin-top:4px;">RESERVASI BERHASIL!</h2>
+                    <p style="font-size:10px; color:var(--text-muted);">E-Ticket telah diterbitkan secara resmi oleh sistem.</p>
+                </div>
+
+                <div class="ticket-card" id="printable-ticket">
+                    <div class="ticket-header">
+                        <div>
+                            <div style="font-family:var(--font-head); font-weight:800; font-size:15px;">STUDIO GRID®</div>
+                            <div style="font-size:9px; color:var(--text-muted);">Bukti Reservasi Studio Resmi</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:10px; font-weight:700;" id="ticket-id">#BK-99812</div>
+                            <div style="font-size:9px; color:#666;" id="ticket-date-created">2026-10-18</div>
+                        </div>
+                    </div>
+
+                    <div style="font-size:10px; margin-bottom:10px;">
+                        <div><b>Pemesan:</b> <span id="ticket-cust-name">-</span></div>
+                        <div><b>No. Kontak:</b> <span id="ticket-cust-phone">-</span></div>
+                        <div><b>Pembayaran:</b> <span id="ticket-payment-method">-</span></div>
+                    </div>
+
+                    <div style="border-top:1px solid #EEE; padding-top:8px; margin-top:8px;" id="ticket-items-list">
+                        <!-- Items -->
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; border-top:2px solid var(--border-color); padding-top:8px;">
+                        <div>
+                            <div style="font-size:9px; color:var(--text-muted);">TOTAL LUNAS</div>
+                            <div style="font-size:15px; font-weight:800;" id="ticket-total-price">Rp 0</div>
+                        </div>
+                        <div class="qr-placeholder">
+                            [VERIFIED E-TICKET]
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:15px; display:flex; gap:8px;">
+                    <button class="btn-action" onclick="window.print()"><i class="fa-solid fa-print"></i> Cetak / Save PDF</button>
+                    <button class="btn-book" style="width:100%;" onclick="resetAll()">Selesai & Reset</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL: TRACKING SYSTEM -->
+    <div class="modal-overlay" id="tracker-modal">
+        <div class="modal-box" style="max-width: 420px;">
+            <button class="modal-close" onclick="closeTrackerModal()">&times;</button>
+            <div class="modal-title">LACAK STATUS RESERVASI</div>
+            <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">Masukkan Kode Booking Anda:</p>
+
+            <div style="display:flex; gap:5px; margin-bottom:12px;">
+                <input type="text" id="track-code-input" class="search-input" placeholder="Misal: BK-84912">
+                <button class="btn-book" onclick="executeTrack()">Cari</button>
+            </div>
+
+            <div id="tracker-result" style="display:none; background:#FFF; border:1.5px solid var(--border-color); padding:12px; font-size:11px;">
+                <!-- Result dynamically rendered -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <b>STUDIO GRID® — CREATIVE HUB DEPT.</b><br>
+        </div>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/studioogrid?dmpr=emtibnNjNG1xMW9l" target="_blank" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank" class="social-btn" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://youtube.com" target="_blank" class="social-btn" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://spotify.com" target="_blank" class="social-btn" title="Spotify"><i class="fa-brands fa-spotify"></i></a>
+        </div>
+
+        <div>
+            Status: <span style="color:var(--accent-volt); font-weight:bold;">SYSTEM READY</span>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- STUDIO DATA STORE (100% Studio Focused) ---
+        const VENUES = [
+            {
+                id: 'V1',
+                name: 'Acoustic & Band Practice Studio 01',
+                category: 'MUSIC',
+                price: 85000,
+                capacity: '5 - 8 Orang',
+                specs: ['Pearl Vision Drum Kit', 'Marshall JCM800 Head/Cab', 'Ampeg Bass Rig', '2x Mic Shure SM58'],
+                image: 'studio-holder.jpeg',
+                addons: [
+                    { id: 'a1', name: 'Operator Recording/Mix', price: 50000 },
+                    { id: 'a2', name: 'Sewa Cymbal Set Extra', price: 25000 }
+                ]
+            },
+            {
+                id: 'V2',
+                name: 'Minimalist Photo & Editorial Studio A',
+                category: 'PHOTO',
+                price: 130000,
+                capacity: 'Max 10 Orang',
+                specs: ['Godox 200W Continuous Light', 'Softbox 90cm Octa', 'RGB Tube Light', '3x Color Paper Backdrop'],
+                image: 'studiophotoa.jpeg',
+                addons: [
+                    { id: 'a3', name: 'Kamera Sony A7III + Lensa', price: 100000 },
+                    { id: 'a4', name: 'Smoke FX Machine', price: 35000 }
+                ]
+            },
+            {
+                id: 'V3',
+                name: 'Multi-Cam Podcast Suite',
+                category: 'PODCAST',
+                price: 110000,
+                capacity: '4 Orang',
+                specs: ['Rodecaster Pro II Console', '4x Mic Rode Procaster', 'Atem Mini Video Switcher', 'Acoustic Treated Room'],
+                image: 'podcast.jpeg',
+                addons: [
+                    { id: 'a5', name: 'Cameraman / Video Switcher Operator', price: 75000 }
+                ]
+            },
+            {
+                id: 'V4',
+                name: 'Cyclorama White Wall Studio B',
+                category: 'PHOTO & VIDEO',
+                price: 210000,
+                capacity: 'Max 20 Orang',
+                specs: ['Infinite White Cyclorama Wall', 'Ceiling Mounted Lighting Grid', 'Private Make-up Room AC', 'High Ceiling 5m'],
+                image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=600&auto=format&fit=crop',
+                addons: [
+                    { id: 'a6', name: 'Asisten Studio / Lighting Boy', price: 80000 }
+                ]
+            },
+            {
+                id: 'V5',
+                name: 'Vocal Booth & Sound Recording Suite',
+                category: 'VOCAL',
+                price: 95000,
+                capacity: '1 - 3 Orang',
+                specs: ['Neumann U87 Condenser Mic', 'Apollo Twin X Interface', 'Focusrite Isa One Preamp', 'Isolator Shield'],
+                image: 'studiovocal.jpeg',
+                addons: [
+                    { id: 'a7', name: 'Audio Sound Engineer', price: 60000 }
+                ]
+            },
+            {
+                id: 'V6',
+                name: 'Dance & Choreography Mirror Studio',
+                category: 'DANCE',
+                price: 120000,
+                capacity: '10 - 15 Orang',
+                specs: ['Full Floor-to-Ceiling Mirrors', 'JBL PartyBox Sound System', 'Par LED Color Mood Light', 'Vinyl Wood Flooring'],
+                image: 'Dance room.jpeg',
+                addons: [
+                    { id: 'a8', name: 'Portable Tripod & Ringlight', price: 20000 }
+                ]
+            }
+        ];
+
+
+ // ==========================================================
+        // KONEKSI DATABASE SUPABASE
+        // ==========================================================
+        const SUPABASE_URL = 'https://jfmpyowcvbobjoizmdyw.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_t80KFkcwhS1_OhtpPG5MNQ_xwBlRZFA';
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Penyimpanan slot yang sudah terisi: { V1: ['09:00','10:00'], ... }
+        let BOOKED_DATABASE = {};
+
+        // Tanggal hari ini sesuai zona waktu lokal (WIB), format YYYY-MM-DD
+        function tanggalHariIni() {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        }
+
+        // Cari ID studio dari nilai kolom nama_studio (bisa berisi ID atau nama)
+        function cariIdStudio(namaStudio) {
+            const studio = VENUES.find(v => v.id === namaStudio || v.name === namaStudio);
+            return studio ? studio.id : namaStudio;
+        }
+
+        // Pecah teks "09:00, 10:00" menjadi array ['09:00','10:00']
+        function pecahSlot(teks) {
+            return String(teks || '').split(',').map(j => j.trim()).filter(Boolean);
+        }
+
+        // 1. Ambil jadwal yang sudah ter-booking dari Supabase untuk tanggal terpilih
+        async function sinkronJadwalSupabase() {
+            const tgl = document.getElementById('booking-date')?.value || tanggalHariIni();
+
+            const { data, error } = await sb
+                .from('reservasi')
+                .select('nama_studio, slot_jam, status')
+                .eq('tanggal', tgl)
+                .neq('status', 'Dibatalkan');
+
+            if (error) {
+                console.error('Gagal membaca jadwal dari Supabase:', error);
+                updateDataLab(`ERROR sinkron jadwal: ${error.message}`);
+                return;
+            }
+
+            BOOKED_DATABASE = {};
+            (data || []).forEach(row => {
+                const key = cariIdStudio(row.nama_studio);
+                if (!BOOKED_DATABASE[key]) BOOKED_DATABASE[key] = [];
+                BOOKED_DATABASE[key].push(...pecahSlot(row.slot_jam));
+            });
+
+            updateDataLab(`Sinkron Supabase OK (${tgl}): ${(data || []).length} reservasi aktif.`);
+            if (selectedVenueForModal) renderTimeSlots();
+        }
+
+        // 2. Cek ulang bentrok jadwal langsung ke database sebelum menyimpan
+        async function cekBentrokJadwal(items) {
+            for (const item of items) {
+                const { data, error } = await sb
+                    .from('reservasi')
+                    .select('nama_studio, slot_jam')
+                    .eq('tanggal', item.date)
+                    .neq('status', 'Dibatalkan');
+                if (error) throw error;
+
+                const terisi = (data || [])
+                    .filter(r => cariIdStudio(r.nama_studio) === item.venueId)
+                    .flatMap(r => pecahSlot(r.slot_jam));
+                const bentrok = item.slots.filter(j => terisi.includes(j));
+                if (bentrok.length > 0) {
+                    return `${item.venueName} (${item.date}) jam ${bentrok.join(', ')} sudah dibooking orang lain.`;
+                }
+            }
+            return null;
+        }
+
+        // 3. Simpan seluruh isi draft ke tabel "reservasi" di Supabase
+        async function kirimPesananKeSupabase({ kodeBooking, nama, wa, metode, items, diskon }) {
+            const rows = items.map(item => ({
+                kode_booking: kodeBooking,
+                nama_pemesan: nama,
+                no_whatsapp: wa,
+                nama_studio: item.venueName,
+                tanggal: item.date,
+                slot_jam: item.slots.join(', '),
+                add_ons: item.addons.length > 0 ? item.addons.map(a => a.name).join(', ') : '-',
+                metode_pembayaran: metode,
+                total_harga: Math.round(item.totalPrice * (1 - diskon)), // harga setelah diskon
+                status: 'Terkonfirmasi'
+            }));
+
+            const { error } = await sb.from('reservasi').insert(rows);
+            if (error) throw error;
+        }
+
+        // 4. Kosongkan formulir pemesan & draft agar tidak terbawa ke transaksi berikutnya
+        function kosongkanFormDanDraft() {
+            document.getElementById('cust-name').value = '';
+            document.getElementById('cust-phone').value = '';
+            document.getElementById('cust-payment').selectedIndex = 0;
+            const payCheck = document.getElementById('confirm-payment-check');
+            if (payCheck) payCheck.checked = false;
+            tampilkanInfoPembayaran();
+            document.getElementById('promo-code-input').value = '';
+
+            cart = [];
+            activePromoDiscount = 0;
+            selectedTimeSlots = [];
+            selectedAddons = [];
+            updateCartUI();
+        } 
+
+        // Application State
+        let currentCategory = 'ALL';
+        let cart = [];
+        let activePromoDiscount = 0;
+        let selectedVenueForModal = null;
+        let selectedTimeSlots = [];
+        let selectedAddons = [];
+
+        // --- INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderVenues();
+            updateCartUI();
+            perbaruiTampilanPromo();
+            const today = tanggalHariIni();
+            document.getElementById('booking-date').value = today;
+            document.getElementById('booking-date').min = today;
+            updateDataLab("Aplikasi Studio Grid Siap. Modul studio dimuat.");
+            sinkronJadwalSupabase();
+        });
+
+        // --- RENDER VENUE CATALOG ---
+        function renderVenues() {
+            const container = document.getElementById('venue-grid-container');
+            const searchVal = document.getElementById('search-input').value.toLowerCase();
+            
+            container.innerHTML = '';
+            
+            const filtered = VENUES.filter(item => {
+                const matchCat = (currentCategory === 'ALL' || item.category === currentCategory);
+                const matchSearch = item.name.toLowerCase().includes(searchVal) || item.specs.some(s => s.toLowerCase().includes(searchVal));
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById('showing-count').innerText = filtered.length;
+
+            filtered.forEach(venue => {
+                const card = document.createElement('div');
+                card.className = 'venue-card';
+                card.innerHTML = `
+                    <div class="venue-img-wrapper">
+                        <img src="${venue.image}" class="venue-img" alt="${venue.name}">
+                        <span class="venue-tag">${venue.category}</span>
+                    </div>
+                    <div class="venue-body">
+                        <h3 class="venue-name">${venue.name}</h3>
+                        <p class="venue-desc"><i class="fa-solid fa-users"></i> Kapasitas: ${venue.capacity}</p>
+                        <div class="venue-specs">
+                            <span><i class="fa-solid fa-check"></i> ${venue.specs[0]}</span>
+                            <span><i class="fa-solid fa-check"></i> ${venue.specs[1]}</span>
+                        </div>
+                        <div class="venue-footer">
+                            <div class="venue-price">
+                                Rp ${venue.price.toLocaleString('id-ID')} <span>/ jam</span>
+                            </div>
+                            <button class="btn-book" onclick="openBookingModal('${venue.id}')">Pilih Jam &rarr;</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderVenues();
+            updateDataLab(`Category Filter changed to: ${cat}`);
+        }
+
+        function filterVenues() {
+            renderVenues();
+        }
+
+        // --- FAQ ACCORDION LOGIC ---
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // --- MODAL & TIME SLOT LOGIC ---
+        function openBookingModal(venueId) {
+            selectedVenueForModal = VENUES.find(v => v.id === venueId);
+            selectedTimeSlots = [];
+            selectedAddons = [];
+
+            document.getElementById('modal-venue-title').innerText = selectedVenueForModal.name;
+            document.getElementById('modal-venue-sub').innerText = `Tarif: Rp ${selectedVenueForModal.price.toLocaleString('id-ID')} / jam | Kapasitas: ${selectedVenueForModal.capacity}`;
+            
+            // Render Addons
+            const addonsBox = document.getElementById('addons-container');
+            addonsBox.innerHTML = '';
+            if (selectedVenueForModal.addons && selectedVenueForModal.addons.length > 0) {
+                selectedVenueForModal.addons.forEach(ad => {
+                    const div = document.createElement('div');
+                    div.className = 'addon-item';
+                    div.innerHTML = `
+                        <div style="font-size:11px;">
+                            <input type="checkbox" id="addon-${ad.id}" onchange="toggleAddon('${ad.id}', ${ad.price})">
+                            <label for="addon-${ad.id}"> ${ad.name}</label>
+                        </div>
+                        <div style="font-weight:700; font-size:10px;">+Rp ${ad.price.toLocaleString('id-ID')}</div>
+                    `;
+                    addonsBox.appendChild(div);
+                });
+            } else {
+                addonsBox.innerHTML = '<div style="font-size:10px; color:#888;">Tidak ada opsi add-on ekstra untuk studio ini.</div>';
+            }
+
+            renderTimeSlots();
+            calculateModalSubtotal();
+            document.getElementById('booking-modal').classList.add('active');
+        }
+
+        // Saat tanggal diganti: reset pilihan jam lalu ambil jadwal tanggal tsb dari database
+        function gantiTanggalBooking() {
+            selectedTimeSlots = [];
+            if (selectedVenueForModal) {
+                renderTimeSlots();
+                calculateModalSubtotal();
+            }
+            sinkronJadwalSupabase();
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.remove('active');
+        }
+
+        function renderTimeSlots() {
+            if (!selectedVenueForModal) return;
+            const container = document.getElementById('time-slots-container');
+            container.innerHTML = '';
+
+            const hours = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+            const bookedHours = BOOKED_DATABASE[selectedVenueForModal.id] || [];
+
+            hours.forEach(hr => {
+                const btn = document.createElement('button');
+                btn.className = 'slot-btn';
+                btn.innerText = hr;
+                if (selectedTimeSlots.includes(hr)) btn.classList.add('selected');
+
+                if (bookedHours.includes(hr)) {
+                    btn.classList.add('booked');
+                    btn.title = 'Slot Terisi';
+                } else {
+                    btn.onclick = () => toggleTimeSlot(hr, btn);
+                }
+
+                container.appendChild(btn);
+            });
+        }
+
+        function toggleTimeSlot(hour, btnElement) {
+            if (selectedTimeSlots.includes(hour)) {
+                selectedTimeSlots = selectedTimeSlots.filter(h => h !== hour);
+                btnElement.classList.remove('selected');
+            } else {
+                selectedTimeSlots.push(hour);
+                btnElement.classList.add('selected');
+            }
+            calculateModalSubtotal();
+            updateDataLab(`Time slot modified for ${selectedVenueForModal.id}: [${selectedTimeSlots.join(', ')}]`);
+        }
+
+        function toggleAddon(addonId, price) {
+            const check = document.getElementById(`addon-${addonId}`);
+            if (check.checked) {
+                const item = selectedVenueForModal.addons.find(a => a.id === addonId);
+                selectedAddons.push(item);
+            } else {
+                selectedAddons = selectedAddons.filter(a => a.id !== addonId);
+            }
+            calculateModalSubtotal();
+        }
+
+        function calculateModalSubtotal() {
+            const hoursCount = selectedTimeSlots.length;
+            const hourlyTotal = hoursCount * selectedVenueForModal.price;
+            const addonsTotal = selectedAddons.reduce((sum, a) => sum + a.price, 0);
+            const total = hourlyTotal + addonsTotal;
+
+            document.getElementById('modal-subtotal').innerText = `Rp ${total.toLocaleString('id-ID')}`;
+            return total;
+        }
+
+        // --- CART SYSTEM LOGIC ---
+        function addCurrentToCart() {
+            if (selectedTimeSlots.length === 0) {
+                alert('Silakan pilih minimal 1 slot jam operasional!');
+                return;
+            }
+
+            const bookingDate = document.getElementById('booking-date').value;
+            const total = calculateModalSubtotal();
+
+            const cartItem = {
+                cartId: 'CT-' + Date.now().toString().slice(-5),
+                venueId: selectedVenueForModal.id,
+                venueName: selectedVenueForModal.name,
+                date: bookingDate,
+                slots: [...selectedTimeSlots],
+                addons: [...selectedAddons],
+                pricePerHour: selectedVenueForModal.price,
+                totalPrice: total
+            };
+
+            cart.push(cartItem);
+            closeBookingModal();
+            updateCartUI();
+            toggleCartDrawer(true);
+            updateDataLab(`Pushed item to CART array. Total Items: ${cart.length}`);
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(c => c.cartId !== cartId);
+            updateCartUI();
+            updateDataLab(`Item ${cartId} removed from CART.`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<div style="text-align:center; color:#888; margin-top:30px; font-size:11px;">Draft reservasi masih kosong.</div>';
+            } else {
+                cart.forEach(item => {
+                    subtotal += item.totalPrice;
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+                        <button class="cart-item-remove" onclick="removeFromCart('${item.cartId}')">&times;</button>
+                        <div class="cart-item-title">${item.venueName}</div>
+                        <div class="cart-item-detail"><i class="fa-regular fa-calendar"></i> Tgl: ${item.date}</div>
+                        <div class="cart-item-detail"><i class="fa-regular fa-clock"></i> Jam: ${item.slots.join(', ')}</div>
+                        ${item.addons.length > 0 ? `<div class="cart-item-detail"><i class="fa-solid fa-plus"></i> Addons: ${item.addons.map(a => a.name).join(', ')}</div>` : ''}
+                        <div class="cart-item-price">Rp ${item.totalPrice.toLocaleString('id-ID')}</div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+
+            const discountAmount = subtotal * activePromoDiscount;
+            const grandTotal = subtotal - discountAmount;
+
+            document.getElementById('summary-subtotal').innerText = `Rp ${subtotal.toLocaleString('id-ID')}`;
+            if (activePromoDiscount > 0) {
+                document.getElementById('discount-row').style.display = 'flex';
+                document.getElementById('summary-discount').innerText = `-Rp ${discountAmount.toLocaleString('id-ID')}`;
+            } else {
+                document.getElementById('discount-row').style.display = 'none';
+            }
+            document.getElementById('summary-grandtotal').innerText = `Rp ${grandTotal.toLocaleString('id-ID')}`;
+        }
+
+        function toggleCartDrawer(forceOpen = false) {
+            const drawer = document.getElementById('cart-drawer');
+            if (forceOpen) {
+                drawer.classList.add('open');
+            } else {
+                drawer.classList.toggle('open');
+            }
+        }
+
+        // Promo dikunci khusus hari Jumat (5), Sabtu (6), dan Minggu (0)
+        // Kode promo tetap berubah otomatis per tanggal promo (GRID-XXX)
+        function cekPromoHariIni() {
+            const now = new Date();
+            const hariIni = now.getDay(); // 0 = Minggu, 5 = Jumat, 6 = Sabtu
+            const hariPromo = [5, 6, 0]; // Jumat, Sabtu, Minggu
+
+            if (!hariPromo.includes(hariIni)) {
+                return { aktif: false, kode: null, diskon: 0 };
+            }
+
+            // Buat kode promo unik berdasarkan tanggal hari ini (berubah tiap hari promo)
+            const seedTanggal = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+            const angkaAcak = ((seedTanggal * 7919 + 104729) % 900) + 100; // 3 digit (100-999)
+            return {
+                aktif: true,
+                kode: `GRID-${angkaAcak}`,
+                diskon: 0.20
+            };
+        }
+
+        function perbaruiTampilanPromo() {
+            const box = document.getElementById('promo-banner-box');
+            const inputPromo = document.getElementById('promo-code-input');
+            if (!box) return;
+
+            const promo = cekPromoHariIni();
+            if (promo.aktif) {
+                box.innerHTML = `
+                    <div style="color:green; font-weight:800; margin-bottom:3px;">★ PROMO WEEKEND AKTIF!</div>
+                    Gunakan kode <b>${promo.kode}</b> di keranjang untuk diskon <b>20%</b> (khusus Jumat, Sabtu &amp; Minggu).
+                `;
+                if (inputPromo) inputPromo.placeholder = `Masukkan kode promo (${promo.kode})`;
+            } else {
+                box.innerHTML = `
+                    <div style="color:#666; font-weight:700;">Promo tidak aktif hari ini.</div>
+                    <span style="color:#888;">Kode promo hanya berlaku setiap Jumat, Sabtu, dan Minggu.</span>
+                `;
+                if (inputPromo) inputPromo.placeholder = 'Promo hanya Jumat–Minggu';
+            }
+        } 
+
+        function applyDiscount() {
+            const promo = cekPromoHariIni();
+            const code = document.getElementById('promo-code-input').value.trim().toUpperCase();
+
+            if (!promo.aktif) {
+                alert('Kode promo hanya berlaku pada hari Jumat, Sabtu, dan Minggu.');
+                activePromoDiscount = 0;
+                updateCartUI();
+                return;
+            }
+
+            if (code === promo.kode) {
+                activePromoDiscount = promo.diskon;
+                alert(`Kode Promo ${promo.kode} Berhasil! Diskon 20% diterapkan.`);
+            } else {
+                alert('Kode promo tidak valid atau sudah kedaluwarsa!');
+                activePromoDiscount = 0;
+            }
+            updateCartUI();
+        } 
+
+        // --- CHECKOUT & E-TICKET PROCESS ---
+        // --- INFO PEMBAYARAN (QRIS / REKENING BANK) ---
+        const INFO_REKENING = `
+            <div class="payment-info-title"><i class="fa-solid fa-building-columns"></i> Transfer ke Rekening Berikut</div>
+            <div class="rek-row"><span>Nama Penerima</span><b>Studio-grid</b></div>
+            <div style="border-top:1px dashed #DDD; margin:6px 0;"></div>
+            <div class="rek-row"><span>Bank</span><b>Bank Mandiri</b></div>
+            <div class="rek-row"><span>No. Rekening</span><b>0001234567890 <button type="button" class="btn-copy" onclick="salinRekening('0001234567890')">SALIN</button></b></div>
+            <div style="border-top:1px dashed #DDD; margin:6px 0;"></div>
+            <div class="rek-row"><span>Bank Alternatif</span><b>BCA</b></div>
+            <div class="rek-row"><span>No. Rekening</span><b>0009876543210 <button type="button" class="btn-copy" onclick="salinRekening('0009876543210')">SALIN</button></b></div>
+            <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">Transfer sesuai TOTAL BAYAR, lalu tekan tombol konfirmasi di bawah.</p>
+        `;
+
+        const INFO_QRIS = `
+            <div class="payment-info-title"><i class="fa-solid fa-qrcode"></i> Scan QRIS untuk Membayar</div>
+            <img src="qr code.jpeg" alt="Kode QRIS Studio Grid">
+            <p style="font-size:10px; color:var(--text-muted); margin-top:8px; text-align:center;">Scan dengan GoPay, OVO, ShopeePay, DANA, atau m-banking.</p>
+        `;
+
+        function tampilkanInfoPembayaran() {
+            const metode = document.getElementById('cust-payment').value;
+            const box = document.getElementById('payment-info');
+            box.innerHTML = metode.includes('QRIS') ? INFO_QRIS : INFO_REKENING;
+        }
+
+        function salinRekening(noRek) {
+            navigator.clipboard.writeText(noRek)
+                .then(() => alert('No. rekening ' + noRek + ' disalin.'))
+                .catch(() => alert('No. rekening: ' + noRek));
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                alert('Draft reservasi kosong. Pilih studio terlebih dahulu.');
+                return;
+            }
+            toggleCartDrawer(false);
+            document.getElementById('checkout-form-step').style.display = 'block';
+            document.getElementById('receipt-step').style.display = 'none';
+            document.getElementById('checkout-modal').classList.add('active');
+            tampilkanInfoPembayaran();
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('active');
+        }
+
+        async function processPayment(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const payment = document.getElementById('cust-payment').value;
+
+            if (!name || !phone) {
+                alert('Nama dan No. WhatsApp wajib diisi.');
+                return;
+            }
+            if (cart.length === 0) {
+                alert('Draft reservasi kosong.');
+                return;
+            }
+
+            // Salin data transaksi SEKARANG, sebelum form & draft dikosongkan
+            const itemsSnapshot = cart.map(item => ({ ...item, slots: [...item.slots], addons: [...item.addons] }));
+            const diskon = activePromoDiscount;
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'MENYIMPAN KE DATABASE...';
+
+            const bookingId = 'BK-' + Math.floor(10000 + Math.random() * 90000);
+
+            try {
+                const pesanBentrok = await cekBentrokJadwal(itemsSnapshot);
+                if (pesanBentrok) {
+                    alert('Maaf, ' + pesanBentrok + ' Silakan hapus item tersebut dari draft dan pilih jam lain.');
+                    sinkronJadwalSupabase();
+                    return;
+                }
+                await kirimPesananKeSupabase({ kodeBooking: bookingId, nama: name, wa: phone, metode: payment, items: itemsSnapshot, diskon });
+            } catch (err) {
+                console.error('Gagal menyimpan ke Supabase:', err);
+                alert('Gagal menyimpan pesanan ke database: ' + (err.message || err));
+                updateDataLab(`ERROR insert Supabase: ${err.message || err}`);
+                return; // e-ticket TIDAK diterbitkan jika data gagal tersimpan
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'KONFIRMASI & BAYAR SEKARANG';
+            }
+
+            // ---- Data berhasil tersimpan: terbitkan e-ticket ----
+            const dateCreated = tanggalHariIni();
+
+            document.getElementById('ticket-id').innerText = '#' + bookingId;
+            document.getElementById('ticket-date-created').innerText = dateCreated;
+            document.getElementById('ticket-cust-name').innerText = name;
+            document.getElementById('ticket-cust-phone').innerText = phone;
+            document.getElementById('ticket-payment-method').innerText = payment;
+
+            const listContainer = document.getElementById('ticket-items-list');
+            listContainer.innerHTML = '';
+            let rawSubtotal = 0;
+
+            itemsSnapshot.forEach(item => {
+                rawSubtotal += item.totalPrice;
+                const div = document.createElement('div');
+                div.style.marginBottom = '6px';
+                div.innerHTML = `
+                    <div style="font-weight:700;">${item.venueName}</div>
+                    <div style="font-size:9px; color:#555;">Tgl: ${item.date} | Jam: ${item.slots.join(', ')}</div>
+                    <div style="font-size:9px; color:#555;">Subtotal: Rp ${item.totalPrice.toLocaleString('id-ID')}</div>
+                `;
+                listContainer.appendChild(div);
+            });
+
+            const finalTotal = Math.round(rawSubtotal * (1 - diskon));
+            document.getElementById('ticket-total-price').innerText = `Rp ${finalTotal.toLocaleString('id-ID')}`;
+
+            const savedBooking = {
+                id: bookingId,
+                name: name,
+                phone: phone,
+                items: itemsSnapshot,
+                total: finalTotal,
+                status: 'CONFIRMED / PAID'
+            };
+            try { localStorage.setItem(bookingId, JSON.stringify(savedBooking)); } catch (err) { /* abaikan */ }
+
+            // Kosongkan form & draft supaya transaksi berikutnya mulai dari nol
+            kosongkanFormDanDraft();
+            sinkronJadwalSupabase();
+
+            document.getElementById('checkout-form-step').style.display = 'none';
+            document.getElementById('receipt-step').style.display = 'block';
+            updateDataLab(`TRANSACTION COMPLETED & SAVED TO SUPABASE. Ticket ID: ${bookingId}`);
+        }
+
+        function resetAll() {
+            kosongkanFormDanDraft();
+            closeCheckoutModal();
+            document.getElementById('checkout-form-step').style.display = 'block';
+            document.getElementById('receipt-step').style.display = 'none';
+            updateDataLab("Reset state complete. System ready for new session.");
+        }
+
+        // --- TRACKING SYSTEM ---
+        function openTrackerModal() {
+            document.getElementById('tracker-modal').classList.add('active');
+        }
+
+        function closeTrackerModal() {
+            document.getElementById('tracker-modal').classList.remove('active');
+        }
+
+        async function executeTrack() {
+            const rawInput = document.getElementById('track-code-input').value.trim().toUpperCase();
+            const code = rawInput.replace(/^#+/, '');
+            const resultBox = document.getElementById('tracker-result');
+
+            if (!code) {
+                resultBox.style.display = 'block';
+                resultBox.innerHTML = `
+                    <div style="color:red; font-weight:800;">✕ KODE KOSONG</div>
+                    <p style="color:#666; font-size:10px;">Masukkan Kode Booking terlebih dahulu (contoh: BK-66989).</p>
+                `;
+                return;
+            }
+
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = `<div style="font-size:11px; color:#555;">Mencari data reservasi...</div>`;
+
+            try {
+                const { data: rows, error } = await sb
+                    .from('reservasi')
+                    .select('*')
+                    .eq('kode_booking', code);
+
+                if (!error && rows && rows.length > 0) {
+                    const totalBayar = rows.reduce((sum, r) => sum + Number(r.total_harga || 0), 0);
+                    const pertama = rows[0];
+                    const rincianStudio = rows.map(r =>
+                        `<div style="margin-top:4px; padding-top:4px; border-top:1px dashed #DDD; font-size:10px;">
+                            <b>${r.nama_studio}</b><br>
+                            Tgl: ${r.tanggal} | Jam: ${r.slot_jam}<br>
+                            Status: <b>${r.status}</b>
+                        </div>`
+                    ).join('');
+
+                    resultBox.innerHTML = `
+                        <div style="color:green; font-weight:800; margin-bottom:4px;">✓ DATA RESERVASI DITEMUKAN</div>
+                        <div><b>ID Booking:</b> ${code}</div>
+                        <div><b>Atas Nama:</b> ${pertama.nama_pemesan}</div>
+                        ${rincianStudio}
+                        <div style="margin-top:6px; font-weight:800;">Total Bayar: Rp ${totalBayar.toLocaleString('id-ID')}</div>
+                    `;
+                    return;
+                }
+
+                const localData = localStorage.getItem(code);
+                if (localData) {
+                    const parsed = JSON.parse(localData);
+                    resultBox.innerHTML = `
+                        <div style="color:green; font-weight:800; margin-bottom:4px;">✓ DATA RESERVASI DITEMUKAN</div>
+                        <div><b>ID Booking:</b> ${parsed.id}</div>
+                        <div><b>Atas Nama:</b> ${parsed.name}</div>
+                        <div><b>Status:</b> <span style="background:var(--accent-volt); padding:2px 5px; font-weight:700;">${parsed.status}</span></div>
+                        <div style="margin-top:5px; font-weight:800;">Total Lunas: Rp ${Number(parsed.total).toLocaleString('id-ID')}</div>
+                    `;
+                    return;
+                }
+
+                resultBox.innerHTML = `
+                    <div style="color:red; font-weight:800;">✕ DATA TIDAK DITEMUKAN</div>
+                    <p style="color:#666; font-size:10px;">Kode <b>${code}</b> tidak ditemukan. Pastikan kode benar atau cek kembali tabel reservasi.</p>
+                `;
+            } catch (err) {
+                console.error('Error melacak booking:', err);
+                resultBox.innerHTML = `
+                    <div style="color:red; font-weight:800;">✕ TERJADI KESALAHAN</div>
+                    <p style="color:#666; font-size:10px;">Gagal menghubungi database: ${err.message || err}</p>
+                `;
+            }
+        } 
+
+        // --- DATA LAB HELPER FOR PRODISTIK ---
+        function updateDataLab(message) {
+            const box = document.getElementById('debug-log');
+            const time = new Date().toLocaleTimeString();
+            box.innerHTML += `<br>[${time}] ${message}`;
+        }
+    </script>
+</body>
+</html>
