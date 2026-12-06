@@ -2057,8 +2057,8 @@
             const promo = cekPromoHariIni();
             if (promo.aktif) {
                 box.innerHTML = `
-                    <div style="color:green; font-weight:800; margin-bottom:3px;">★ PROMO WEEKEND AKTIF!</div>
-                    Gunakan kode <b>${promo.kode}</b> di keranjang untuk diskon <b>20%</b> (khusus Jumat, Sabtu &amp; Minggu).
+                    <div style="color:green; font-weight:800; margin-bottom:3px;">★ PROMO AKTIF!</div>
+                    Gunakan kode <b>${promo.kode}</b> di keranjang untuk diskon <b>20%</b>
                 `;
                 if (inputPromo) inputPromo.placeholder = `Masukkan kode promo (${promo.kode})`;
             } else {
